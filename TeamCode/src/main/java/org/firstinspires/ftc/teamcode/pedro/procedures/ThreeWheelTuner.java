@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import java.util.List;
+import java.util.Arrays;
 
 public class ThreeWheelTuner extends Procedure {
 
@@ -219,7 +220,7 @@ class ThreeWheelResolution extends TuningOpMode<List<Double>> {
         if (movement == 0.0) {
             return null;
         }
-        return List.of(Math.abs(movement / distance), movement < 0 ? Encoder.REVERSE : Encoder.FORWARD);
+        return Arrays.asList(Math.abs(movement / distance), movement < 0 ? Encoder.REVERSE : Encoder.FORWARD);
     }
 }
 
@@ -263,7 +264,7 @@ class ThreeWheelOffsets extends TuningOpMode<List<Double>> {
         if (position == null) {
             return null;
         }
-        return List.of(-position.x() / Math.PI, position.y() / Math.PI);
+        return Arrays.asList(-position.x() / Math.PI, position.y() / Math.PI);
     }
 }
 
