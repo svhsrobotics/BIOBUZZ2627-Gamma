@@ -29,6 +29,7 @@ public class PedroPathingTest extends OpMode {
 
     @Override
     public void init() {
+        Scheduler.reset();  //clear leftover commands from the last run
         follower = Constants.create(hardwareMap); //Gives the follower objwcts the motors it needs
         follower.setPose(startPose); //Gives the follower the starting position
     }
