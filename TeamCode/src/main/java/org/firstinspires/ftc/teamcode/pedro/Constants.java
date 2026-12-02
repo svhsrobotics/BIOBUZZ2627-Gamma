@@ -1,11 +1,75 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
+import com.pedropathing.algorithm.Foresight;
+import com.pedropathing.algorithm.ForesightConfig;
+import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Matrix;
+import com.pedropathing.math.Vector2D;
+import com.pedropathing.revhub.drivetrains.Mecanum;
+import com.pedropathing.revhub.drivetrains.MecanumConfig;
+import com.pedropathing.revhub.localizers.Encoder;
+import com.pedropathing.revhub.localizers.ThreeWheelConfig;
+import com.pedropathing.revhub.localizers.ThreeWheelLocalizer;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Constants {
-    public static Follower create(HardwareMap h) {
-        // return new Follower(Drivetrain, Localizer, Foresight);
-        return null;
+
+    // REPLACE with the Mecanum tuner's Java block (step B2).
+    public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
+        c.frontLeftName.set("right_Back");
+        c.frontRightName.set("left_Back");
+        c.backLeftName.set("right_Front");
+        c.backRightName.set("left_Front");
+        c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
+        c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
+        c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
+        c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
+    });
+
+    // REPLACE with the Three Wheel tuner's Java block (step B3).
+    public static ThreeWheelConfig localizerConfig = new ThreeWheelConfig(c -> {
+        c.leftEncoderName.set("right_Back");
+        c.rightEncoderName.set("right_Front");
+        c.strafeEncoderName.set("left_Back");
+        c.leftPodY.set(6.0);
+        c.rightPodY.set(-6.0);
+        c.strafePodX.set(-3.0);
+        c.forwardTicksToInches.set(0.002);
+        c.strafeTicksToInches.set(0.002);
+        c.turnTicksToRadians.set(0.002);
+        c.leftEncoderDirection.set(Encoder.FORWARD);
+        c.rightEncoderDirection.set(Encoder.FORWARD);
+        c.strafeEncoderDirection.set(Encoder.FORWARD);
+    });
+
+    // REPLACE with the Foresight tuner's Java block (step C2).
+    public static ForesightConfig foresightConfig = new ForesightConfig(c -> {
+        c.forwardTranslational.set(Controller.piecewise(Controller.proportional(0.11)).put(2.5, Controller.proportional(0.29)));
+        c.strafeTranslational.set(Controller.piecewise(Controller.proportional(0.11)).put(2.5, Controller.proportional(0.29)));
+        c.coast.set(Controller.proportionalFeedforward(0.02));
+        c.brake.set(Controller.proportionalFeedforward(0.017));
+        c.headingFeedback.set(Controller.proportional(3.14));
+        c.headingBrakeCoefficients.set(Vector2D.cartesian(0.045, 0.0022));
+        c.linearBrakeCoefficients.set(Matrix.diag(0.11, 0.14));
+        c.quadraticBrakeCoefficients.set(Matrix.diag(0.0017, 1.6e-4));
+        c.maxAchievableForwardVelocity.set(49.9);
+        c.maxAchievableStrafeVelocity.set(49.9);
+        c.naturalForwardDeceleration.set(24.4);
+        c.naturalStrafeDeceleration.set(24.4);
+    });
+
+    public static Mecanum drivetrain(HardwareMap hardwareMap) {
+        return new Mecanum(hardwareMap, drivetrainConfig);
+    }
+
+    public static ThreeWheelLocalizer localizer(HardwareMap hardwareMap) {
+        return new ThreeWheelLocalizer(hardwareMap, localizerConfig);
+    }
+
+    // Pedro's follower = pods ("where am I?") + wheels ("how do I move?") + Foresight ("how do I stay on the path?").
+    public static Follower create(HardwareMap hardwareMap) {
+        return new Follower(localizer(hardwareMap), drivetrain(hardwareMap), new Foresight(foresightConfig));
     }
 }

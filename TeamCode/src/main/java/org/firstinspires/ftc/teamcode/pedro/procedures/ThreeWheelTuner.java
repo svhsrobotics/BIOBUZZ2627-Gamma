@@ -210,7 +210,9 @@ class ThreeWheelResolution extends TuningOpMode<List<Double>> {
         waitForStart();
         while (!isStopRequested()) {
             localizer.update();
-            position = localizer.pose();
+            if(!isStopRequested()) {
+                position = localizer.pose();
+            }
         }
 
         if (position == null) {
@@ -258,7 +260,9 @@ class ThreeWheelOffsets extends TuningOpMode<List<Double>> {
         waitForStart();
         while (!isStopRequested()) {
             localizer.update();
-            position = localizer.pose();
+            if(!isStopRequested()) {
+                position = localizer.pose();
+            }
         }
 
         if (position == null) {
@@ -290,7 +294,9 @@ class ThreeWheelTurn extends TuningOpMode<Double> {
         waitForStart();
         while (!isStopRequested()) {
             localizer.update();
-            heading = localizer.getTotalHeading();
+            if(!isStopRequested()) {
+                heading = localizer.getTotalHeading();
+            }
         }
 
         if (heading == null || heading <= startHeading) {
