@@ -33,15 +33,15 @@ public class Constants {
         c.leftEncoderName.set("right_Back");
         c.rightEncoderName.set("right_Front");
         c.strafeEncoderName.set("left_Back");
-        c.leftPodY.set(6.0);
-        c.rightPodY.set(-6.0);
-        c.strafePodX.set(-3.0);
-        c.forwardTicksToInches.set(0.002);
-        c.strafeTicksToInches.set(0.002);
-        c.turnTicksToRadians.set(0.002);
-        c.leftEncoderDirection.set(Encoder.FORWARD);
+        c.leftPodY.set(-8.039495894482087);
+        c.rightPodY.set(7.458102283696566);
+        c.strafePodX.set(-3.346762160848131);
+        c.forwardTicksToInches.set(0.0029364982258656552);
+        c.strafeTicksToInches.set(0.002974714923153198);
+        c.turnTicksToRadians.set(0.0029567388689067634);
+        c.leftEncoderDirection.set(Encoder.REVERSE);
         c.rightEncoderDirection.set(Encoder.FORWARD);
-        c.strafeEncoderDirection.set(Encoder.FORWARD);
+        c.strafeEncoderDirection.set(Encoder.REVERSE);
     });
 
     // REPLACE with the Foresight tuner's Java block (step C2).
