@@ -45,20 +45,31 @@ public class Constants {
     });
 
     // REPLACE with the Foresight tuner's Java block (step C2).
-    public static ForesightConfig foresightConfig = new ForesightConfig(c -> {
-        c.forwardTranslational.set(Controller.piecewise(Controller.proportional(0.11)).put(2.5, Controller.proportional(0.29)));
-        c.strafeTranslational.set(Controller.piecewise(Controller.proportional(0.11)).put(2.5, Controller.proportional(0.29)));
-        c.coast.set(Controller.proportionalFeedforward(0.02));
-        c.brake.set(Controller.proportionalFeedforward(0.017));
-        c.headingFeedback.set(Controller.proportional(3.14));
-        c.headingBrakeCoefficients.set(Vector2D.cartesian(0.045, 0.0022));
-        c.linearBrakeCoefficients.set(Matrix.diag(0.11, 0.14));
-        c.quadraticBrakeCoefficients.set(Matrix.diag(0.0017, 1.6e-4));
-        c.maxAchievableForwardVelocity.set(49.9);
-        c.maxAchievableStrafeVelocity.set(49.9);
-        c.naturalForwardDeceleration.set(24.4);
-        c.naturalStrafeDeceleration.set(24.4);
-    });
+    public static ForesightConfig foresightConfig = new ForesightConfig(
+            c -> {
+                Controller primaryTranslationalForward = Controller.proportional(0.3385386354825321);
+                Controller secondaryTranslationalForward = Controller.proportional(0.12508097989185443);
+                Controller primaryTranslationalLateral = Controller.proportional(3.3582977370215588);
+                Controller secondaryTranslationalLateral = Controller.proportional(1.2408012784612528);
+
+                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
+                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+
+                c.coast.set(Controller.proportionalFeedforward(0.017865126932111206));
+                c.brake.set(Controller.proportionalFeedforward(0.015185357892294525));
+
+                c.headingFeedback.set(Controller.proportional(133.180481035284));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.036970845199564305, 0.007280450253435209));
+
+                c.linearBrakeCoefficients.set(Matrix.diag(0.008560383647976004, 0.02162532182449314));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(4.947141785580302E-5, -3.453026715429203E-4));
+
+                c.maxAchievableForwardVelocity.set(51.34408525676114);
+                c.maxAchievableStrafeVelocity.set(42.06193302883761);
+                c.naturalForwardDeceleration.set(42.87157407348161);
+                c.naturalStrafeDeceleration.set(125.9825373567209);
+            }
+    );
 
     public static Mecanum drivetrain(HardwareMap hardwareMap) {
         return new Mecanum(hardwareMap, drivetrainConfig);
