@@ -15,7 +15,6 @@ public class Robot {
     public Drivetrain drive = new Drivetrain();
     public Intake intake = new Intake();
     public Shooter shooter = new Shooter();
-//cole dcommemnt
 
     //"init(Hardwaremap hardwaremap, Telemetry telemetry)" gets the hardwaremap and telemetry from the Robot class and connects it to code references
     public void init(HardwareMap hardwareMap, Telemetry telemetry) {

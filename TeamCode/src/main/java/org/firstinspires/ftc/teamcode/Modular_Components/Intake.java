@@ -14,14 +14,12 @@ public class Intake {
     private Telemetry telemetry;
 
     //Creates a digital reference of the motors
-    Servo leftIntake; //Useless; no physical servos
-    Servo rightIntake; //Useless; no physical servos
+    Servo leftIntake; //Useless; no physical intake servos
+    Servo rightIntake; //Useless; no physical intake servos
     DcMotor intake;
 
     //"init(Hardwaremap hardwaremap, Telemetry telemetry)" gets the hardwaremap and telemetry from the Robot class and connects it to code references
     public void init(HardwareMap hardwareMap, Telemetry telemetry) {
-        //this commen was made by cole. tell cole when thuis line has been found. this was created on no hes comign
-
         //"this.telemetry" references the Intake class's telemetry and sets it to the new telemetry
         this.telemetry = telemetry;
 

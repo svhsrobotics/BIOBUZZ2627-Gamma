@@ -18,13 +18,13 @@ public class RōbinTheThird extends OpMode {
 
     //Sends hardwaremap and telemetry abilities to other objets
     @Override
-    public void init() {
-        robot.init(hardwareMap, telemetry);
-    }
+    public void init() {robot.init(hardwareMap, telemetry);}
+
+    @Override
+    public void start() {robot.shooter.push(false);}
 
     @Override
     public void loop() {
-
         //Refer control scheme for the intake control
         if(gamepad1.left_trigger > 0.9) {
             //Intake
@@ -41,6 +41,10 @@ public class RōbinTheThird extends OpMode {
 
         //Powers the intake
         robot.intake.run(intakePower);
+
+        if(gamepad1.xWasPressed()) {
+            robot.shooter.push(robot.shooter.getServoPosition() == 0.0);
+        }
 
         //Shooter incrementation
         //Refer to control scheme
@@ -68,7 +72,7 @@ public class RōbinTheThird extends OpMode {
             telemetry.addLine("Shooter not activated");
         }
 
-        telemetry.addData("Shooter percentntage:", 100 * shooterPower);
+        telemetry.addData("Shooter percentage:", 100 * shooterPower);
 
         //Calls the mecanum drive method
         robot.drive.mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
