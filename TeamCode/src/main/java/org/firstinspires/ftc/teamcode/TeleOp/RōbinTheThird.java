@@ -44,6 +44,11 @@ public class RōbinTheThird extends OpMode {
 
         robot.shooter.push(gamepad1.x);
 
+        //Shooter presets
+        //USE GAMEPAD2
+        if(gamepad2.dpad_left) {shooterSpeed = 2050;}
+        if(gamepad2.dpad_right) {shooterSpeed = 1450;}
+
         //Shooter incrementation
         //Refer to control scheme
         if(gamepad1.dpadRightWasReleased()) {
