@@ -14,6 +14,8 @@ import com.pedropathing.revhub.localizers.ThreeWheelLocalizer;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+//Credit to Claude for setting up dummy constants and steps
+
 public class Constants {
 
     // REPLACE with the Mecanum tuner's Java block (step B2).

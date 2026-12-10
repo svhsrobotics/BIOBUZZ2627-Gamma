@@ -29,6 +29,8 @@ public class ThreeWheelTuner extends Procedure {
         super("Three Wheel Tuner", "Tune three odometry pods");
     }
 
+    //Credit to Claude for identifying important edits
+
     @Override
     public void run() throws InterruptedException {
         Inputs setup = inputs("Encoder Setup",

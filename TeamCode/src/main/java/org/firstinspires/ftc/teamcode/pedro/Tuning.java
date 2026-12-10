@@ -9,6 +9,8 @@ import org.firstinspires.ftc.teamcode.pedro.procedures.MecanumTuner;
 import org.firstinspires.ftc.teamcode.pedro.procedures.Tests;
 import org.firstinspires.ftc.teamcode.pedro.procedures.ThreeWheelTuner;
 
+//Credit to Claude for setting up the tuners
+
 public class Tuning {
     @Tuner
     public static Procedure mecanumTuner() {
