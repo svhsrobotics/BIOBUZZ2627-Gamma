@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.Modular_Components.Robot;
 public class RōbinTheThird extends OpMode {
 
     double intakePower = 0;
-    double shooterPower = 0;
+    double shooterSpeed = 0;
 
     //Creates a Robot object for the RōbinTheThird class
     //Outline: "public [class name] [object name] = new [class name]();"
@@ -26,17 +26,17 @@ public class RōbinTheThird extends OpMode {
     @Override
     public void loop() {
         //Refer control scheme for the intake control
-        if(gamepad1.left_trigger > 0.9) {
-            //Intake
-            intakePower = 1;
-        }
-        else if(gamepad1.left_trigger_pressed){
+        if(gamepad1.left_trigger > 0.1) {
             //Outtake
             intakePower = -1;
         }
+        else if(gamepad1.left_bumper){
+            //Intake
+            intakePower = 1;
+        }
         else {
-            //Disables the intake
-            intakePower = 0;
+            //Runs the intake on a low, default power
+            intakePower = 0.1;
         }
 
         //Powers the intake
@@ -49,30 +49,36 @@ public class RōbinTheThird extends OpMode {
         //Shooter incrementation
         //Refer to control scheme
         if(gamepad1.dpadRightWasReleased()) {
-            shooterPower += 0.01;
+            shooterSpeed += 10;
         }
         if(gamepad1.dpadUpWasReleased()) {
-            shooterPower += 0.1;
+            shooterSpeed += 100;
         }
         if(gamepad1.dpadLeftWasReleased()) {
-            shooterPower -= 0.01;
+            shooterSpeed -= 10;
         }
         if(gamepad1.dpadDownWasReleased()) {
-            shooterPower -= 0.1;
+            shooterSpeed -= 100;
         }
 
         //Powers the shooter if the right bumper is pressed
         if (gamepad1.right_bumper){
-            robot.shooter.shoot(shooterPower);
+            robot.shooter.shoot(shooterSpeed);
             telemetry.addLine("Shooter activated!");
+            telemetry.addData("Target velocity:", shooterSpeed);
+            telemetry.addData("Current velocity", robot.shooter.getShooterVelocity());
+            if (robot.shooter.getShooterVelocity() == shooterSpeed) {
+                telemetry.addLine("Shooter is at speed. ");
+                gamepad1.rumble(20);
+            }
+            else {telemetry.addLine("Shooter is not at speed. ");}
         }
         else {
             //Disables the shooter if the bumper is not pressed
             robot.shooter.shoot(0);
             telemetry.addLine("Shooter not activated");
+            telemetry.addData("Target velocity:", shooterSpeed);
         }
-
-        telemetry.addData("Shooter percentage:", 100 * shooterPower);
 
         //Calls the mecanum drive method
         robot.drive.mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);

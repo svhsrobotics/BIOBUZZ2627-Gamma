@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Modular_Components;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -9,14 +10,14 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Shooter {
 
     //Creates a digital reference of the motor
-    DcMotor shooter;
+    DcMotorEx shooter;
     Servo pusher;
 
     //"init(Hardwaremap hardwaremap)" gets the hardwaremap from the Robot class and connects it to code references
     public void init(HardwareMap hardwareMap) {
 
         //Outline: "[device name in code] = hardwaremap.get([device type].class, [device name in config])"
-        shooter = hardwareMap.get(DcMotor.class, "shooter_Motor");
+        shooter = hardwareMap.get(DcMotorEx.class, "shooter_Motor");
         pusher = hardwareMap.get(Servo.class, "pusher");
 
         //Outline: "[device name in code].setDirecton([device type].Direction.[FORWARD/BACKWARD]"
@@ -24,10 +25,10 @@ public class Shooter {
     }
 
     //Sets the power to a power value
-    public void shoot(double power) {
-        //Power limit is 1, but the rpm is 6000. Use with caution.
+    public void shoot(double speed) {
+        //RPM limit is 6000, but using anything that high may delete our power
 
-        shooter.setPower(power);
+        shooter.setVelocity(speed);
     }
 
     public void push(boolean push) {
@@ -44,4 +45,6 @@ public class Shooter {
     public double getServoPosition() {
         return pusher.getPosition();
     }
+
+    public double getShooterVelocity(){return shooter.getVelocity();}
 }
