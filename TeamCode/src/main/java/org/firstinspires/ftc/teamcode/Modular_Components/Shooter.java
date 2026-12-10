@@ -21,7 +21,7 @@ public class Shooter {
         pusher = hardwareMap.get(Servo.class, "pusher");
 
         //Outline: "[device name in code].setDirecton([device type].Direction.[FORWARD/BACKWARD]"
-        shooter.setDirection(DcMotor.Direction.REVERSE);
+        shooter.setDirection(DcMotor.Direction.FORWARD);
     }
 
     //Sets the power to a power value
@@ -34,11 +34,11 @@ public class Shooter {
     public void push(boolean push) {
         if(push) {
             //Sets the servo to the furthest possible position, into the launcher
-            pusher.setPosition(1.0);
+            pusher.setPosition(0.0);
         }
         else {
             //Sets the servo to the other servo extreme, near the intake
-            pusher.setPosition(0.0);
+            pusher.setPosition(1.0);
         }
     }
 
