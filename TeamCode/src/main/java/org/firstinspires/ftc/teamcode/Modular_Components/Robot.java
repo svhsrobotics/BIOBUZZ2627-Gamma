@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
+//Credit to Claude for the modular code outline
 //Creates all the objects for the actual control classes
 public class Robot {
 
