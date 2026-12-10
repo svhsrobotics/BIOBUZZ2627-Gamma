@@ -24,7 +24,7 @@ public class PedroPathingTest extends OpMode {
     private final Pose startPose = p.of(9, 9, 0);//Pose is relative to the corner on the red wall furthest from the parking zone
     private final Pose park = p.of(9, 105, 90);
     private Path park() {
-        return line(startPose, park).linear(startPose, park).with(Constants.foresightConfig.maxPathSpeed.at(0.3)); //Creates a line and a linear drive path
+        return line(startPose, park).linear(startPose, park).with(Constants.foresightConfig.maxPathSpeed.at(1.0)); //Creates a line and a linear drive path
     }
 
     @Override
