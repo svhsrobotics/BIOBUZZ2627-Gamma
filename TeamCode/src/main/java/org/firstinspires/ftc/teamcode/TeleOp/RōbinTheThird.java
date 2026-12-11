@@ -63,8 +63,6 @@ public class RōbinTheThird extends OpMode {
         if(gamepad1.dpadDownWasReleased()) {
             shooterSpeed -= 100;
         }
-        if(shooterSpeed > 6000) {shooterSpeed = 6000;}
-        if(shooterSpeed < -200) {shooterSpeed = -200;}
 
         //Powers the shooter if the right bumper is pressed
         if (gamepad1.right_bumper){
